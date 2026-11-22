@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Karya Peserta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="admin">
+  <header class="hero hero-sm">
+    <div class="wrap">
+      <div class="kicker"><span class="tag">Admin panel</span><a href="/" class="back">← Ke halaman publik</a></div>
+      <h1>Kelola <span class="serif hl">Karya</span></h1>
+    </div>
+  </header>
+
+  <!-- login -->
+  <main id="loginView" class="wrap login" hidden>
+    <form id="loginForm" class="panel">
+      <h2>Masuk</h2>
+      <p class="muted">Khusus panitia.</p>
+      <label>Username<input name="username" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Masuk</button>
+      <p id="loginStatus" class="status error" role="status"></p>
+    </form>
+  </main>
+
+  <!-- dashboard -->
+  <main id="dashView" class="wrap dash" hidden>
+    <div class="dash-head">
+      <div><h2>Data karya</h2><p class="muted mono" id="count"></p></div>
+      <div class="dash-actions">
+        <input id="search" type="search" placeholder="Cari nama / cita-cita…" aria-label="Cari">
+        <button id="addBtn">+ Tambah</button>
+        <button id="logoutBtn" class="ghost">Keluar</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nama</th><th>Cita-cita</th><th>Motivasi</th><th>Link</th><th>Kesan &amp; pesan</th><th>Tanggal</th><th></th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="muted">Memuat…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="editDialog" aria-labelledby="editTitle">
+    <form id="editForm" method="dialog">
+      <div class="dialog-head"><h2 id="editTitle">Edit karya</h2><button type="button" class="ghost icon" id="closeEdit" aria-label="Tutup">✕</button></div>
+      <label>Nama<input name="nama" required maxlength="80"></label>
+      <label>Cita-cita<input name="citaCita" required maxlength="120"></label>
+      <label>Motivasi<textarea name="motivasi" required maxlength="300" rows="3"></textarea></label>
+      <label>Link project<input name="link" type="url" required maxlength="300"></label>
+      <label>Kesan &amp; pesan acara<textarea name="kesan" required maxlength="500" rows="3"></textarea></label>
+      <button type="submit" id="saveBtn">Simpan</button>
+      <p id="editStatus" class="status" role="status"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

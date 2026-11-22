@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karya Peserta · Vibe Coding Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker"><span class="tag">Workshop · Vibe Coding</span><span id="total">0 karya</span></div>
+      <h1>Karya <span class="serif hl">Peserta</span></h1>
+      <p class="lead">Dari ide sampai live. Kumpulkan project-mu, bagikan motivasimu.</p>
+    </div>
+  </header>
+
+  <section class="spotlight" aria-live="polite">
+    <div class="wrap">
+      <span class="label mono">Motivasi peserta</span>
+      <blockquote id="quote">Belum ada motivasi. Jadilah yang pertama.</blockquote>
+      <p id="quoteName" class="quote-name"></p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div id="names" class="ticker-track"></div></div>
+
+  <main class="wrap layout">
+    <section class="panel">
+      <h2>Kirim karya</h2>
+      <p class="muted">Semua kolom wajib diisi.</p>
+      <form id="form" novalidate>
+        <label>Nama<input name="nama" required maxlength="80" autocomplete="name"></label>
+        <label>Cita-cita<input name="citaCita" required maxlength="120"></label>
+        <label>Motivasi<textarea name="motivasi" required maxlength="300" rows="3" placeholder="Satu kalimat yang bikin kamu terus belajar"></textarea></label>
+        <label>Link project<input name="link" type="url" required maxlength="300" placeholder="https://nama-app.vercel.app"></label>
+        <label>Kesan &amp; pesan acara<textarea name="kesan" required maxlength="500" rows="3"></textarea></label>
+        <button type="submit">Kirim karya</button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section>
+      <div class="list-head"><h2>Karya terkirim</h2><span class="muted mono" id="total2"></span></div>
+      <div id="list" class="list"><p class="muted">Memuat…</p></div>
+    </section>
+  </main>
+
+  <template id="card">
+    <article class="card">
+      <div class="card-top"><h3 class="c-nama"></h3><span class="c-date mono"></span></div>
+      <p class="c-cita"></p>
+      <blockquote class="c-motivasi"></blockquote>
+      <p class="c-kesan"></p>
+      <a class="c-link" target="_blank" rel="noopener noreferrer">Lihat project ↗</a>
+    </article>
+  </template>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
