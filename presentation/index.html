@@ -231,6 +231,72 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--paper-2);pa
 #hud button:hover{background:rgba(255,90,31,.25)}
 #hud button:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #count{min-width:64px;text-align:center}
+
+/* ---------- demo modal (slide 6) ---------- */
+.demo-btn{margin-top:4px;align-self:flex-start;font:inherit;font-size:16px;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.demo-btn:hover{background:var(--ink);color:var(--paper)}
+.card[style*="--ink"] .demo-btn{border-color:var(--paper)}
+.card[style*="--ink"] .demo-btn:hover{background:var(--paper);color:var(--ink)}
+.demo-btn:focus-visible,#demo .x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#demo{margin:auto;width:min(1120px,94vw);height:min(760px,90vh);border:none;border-radius:16px;padding:0;background:#fff;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+#demo::backdrop{background:rgba(8,8,7,.72)}
+#demo[open]{display:flex;flex-direction:column;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#EDEBE4;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#D6D2C6}
+.bar .url{flex:1;margin:0 12px;background:#fff;border-radius:7px;padding:5px 12px}
+#demo .x{border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px;border-radius:6px}
+.site{flex:1;overflow:auto;font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--t);background:var(--bg)}
+.site *{font-size:inherit}
+.site nav{display:flex;align-items:center;gap:28px;padding:18px 32px;border-bottom:1px solid var(--ln)}
+.site nav b{font-size:20px;letter-spacing:-.02em;margin-right:auto;color:var(--p)}
+.site nav span{color:var(--m)}
+.site nav .av{width:34px;height:34px;border-radius:50%;background:var(--p);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:13px}
+.site .in{padding:28px 32px;display:grid;gap:20px}
+.site h4{font-size:30px;letter-spacing:-.03em;line-height:1.1;font-weight:600}
+.site .sub{color:var(--m)}
+.site .box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.site .row{display:grid;gap:16px}
+.site .chip{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--p);font-size:13px;font-weight:500;margin:0 4px 4px 0}
+.site .act{align-self:flex-start;border:none;border-radius:9px;padding:9px 16px;background:var(--p);color:var(--bg);font:inherit;font-weight:500;cursor:pointer}
+.site .meta{display:flex;justify-content:space-between;color:var(--m);font-size:13px}
+.site .big{font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1}
+/* TeamUp */
+.s-team{--bg:#F6F7FF;--card:#fff;--t:#14163A;--m:#5B5F86;--p:#2B2FD9;--soft:#E6E7FF;--ln:#E1E3F5}
+.s-team .days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:12px;color:var(--m)}
+.s-team .days span{padding:6px 0;border-radius:6px;background:#EEF0FA}
+.s-team .days .on{background:var(--p);color:#fff}
+.s-team .score{font-size:13px;font-weight:600;color:#0F8A4B}
+/* SisaKantin */
+.s-kantin{--bg:#FFFBEF;--card:#fff;--t:#1F2A1C;--m:#6A6F5E;--p:#1E6B3A;--soft:#E3F1E5;--ln:#EFE6CC}
+.s-kantin .warn{background:#FFD23F;border-radius:12px;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between}
+.s-kantin .item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center}
+.s-kantin .ph{width:64px;height:64px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:30px}
+.s-kantin s{color:var(--m)}
+.s-kantin .price{font-size:20px;font-weight:600;color:var(--p)}
+/* Jeda */
+.s-jeda{--bg:#F1F4EF;--card:#fff;--t:#22302A;--m:#66756C;--p:#4E7360;--soft:#E1EAE3;--ln:#DCE4DD}
+.s-jeda h4{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:-.01em}
+.s-jeda .moods{display:flex;gap:10px}
+.s-jeda .moods button{flex:1;padding:14px 6px;border-radius:12px;border:1px solid transparent;background:var(--soft);font:inherit;color:var(--t);cursor:pointer}
+.s-jeda .moods [aria-pressed="true"]{background:var(--p);color:#fff}
+.site label{font-size:13px;color:var(--m)}
+.site textarea,.site input{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--ln);background:var(--soft);color:var(--t);resize:vertical}
+.site button:focus-visible,.site input:focus-visible,.site textarea:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.site .act:disabled{opacity:.55;cursor:default}
+.demo-status{position:sticky;bottom:0;padding:0 32px 18px;color:var(--p);font-weight:500;min-height:1.5em}
+.demo-status:empty{display:none}
+.s-jeda .breath{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#BFD3C5,var(--p));margin:6px auto;animation:breath 8s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(.72)}}
+/* DompetKos */
+.s-dompet{--bg:#0E3B43;--card:#14505A;--t:#EAF4F2;--m:#A5C3BF;--p:#F2B33D;--soft:#1D6470;--ln:#21606B}
+.s-dompet nav .av{color:#0E3B43}
+.s-dompet .act{color:#0E3B43}
+.s-dompet .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln)}
+.s-dompet .track{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.s-dompet .track i{display:block;height:100%;background:var(--p)}
+@media (prefers-reduced-motion:reduce){#demo[open],.s-jeda .breath{animation:none}}
+@media (max-width:760px){.site .row{grid-template-columns:1fr!important}.site nav span{display:none}}
 </style>
 </head>
 <body>
@@ -327,7 +393,20 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--paper-2);pa
   </div>
 </section>
 
-<!-- 06 PRD -->
+<!-- 06 MENCARI IDE -->
+<section class="slide">
+  <div class="kicker reveal"><span class="tag">Phase 1 · Mencari Ide</span><span>Sebelum menulis PRD</span></div>
+  <h2 class="reveal" style="--i:1;font-size:64px">Ide bagus ada di <span class="serif hl">sekitar kita.</span></h2>
+  <p class="lead reveal" style="--i:2;max-width:1300px;font-size:23px">Cari dari tiga sumber: <b style="color:var(--ink);font-weight:500">keresahan sehari-hari</b>, <b style="color:var(--ink);font-weight:500">17 tujuan SDGs PBB</b>, dan <b style="color:var(--ink);font-weight:500">masalah kita sebagai mahasiswa</b>. Rumusnya: siapa yang kesulitan → apa masalahnya → aplikasi web sederhana apa yang bisa membantu.</p>
+  <div class="grid g4 reveal" style="--i:3;margin-top:40px;flex:1">
+    <div class="card"><span class="num">Mahasiswa · SDG 4</span><p class="small"><b style="color:var(--ink)">Masalah:</b> susah cari teman kelompok yang skill &amp; jadwalnya cocok.</p><h3 style="margin-top:auto">TeamUp</h3><p class="small">Cari partner tugas berdasarkan skill, jurusan, dan jadwal kosong.</p><button class="demo-btn" data-demo="team">Lihat demo</button></div>
+    <div class="card"><span class="num">SDG 12 · Konsumsi</span><p class="small"><b style="color:var(--ink)">Masalah:</b> makanan kantin sisa sore hari terbuang percuma.</p><h3 style="margin-top:auto">SisaKantin</h3><p class="small">Kantin pasang menu sisa dengan diskon sebelum tutup, mahasiswa pesan.</p><button class="demo-btn" data-demo="kantin">Lihat demo</button></div>
+    <div class="card"><span class="num">SDG 3 · Kesehatan</span><p class="small"><b style="color:var(--ink)">Masalah:</b> mahasiswa stres &amp; burnout dikejar deadline.</p><h3 style="margin-top:auto">Jeda</h3><p class="small">Mood tracker harian, pengingat istirahat, dan kontak konseling kampus.</p><button class="demo-btn" data-demo="jeda">Lihat demo</button></div>
+    <div class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)"><span class="num" style="color:#8D8A82">Mahasiswa · SDG 1</span><p class="small" style="color:#A19E95"><b style="color:var(--paper)">Masalah:</b> uang saku habis sebelum akhir bulan.</p><h3 style="margin-top:auto">DompetKos</h3><p class="small" style="color:#A19E95">Catat pengeluaran, hitung otomatis budget harian sampai kiriman berikutnya.</p><button class="demo-btn" data-demo="dompet">Lihat demo</button></div>
+  </div>
+</section>
+
+<!-- 07 PRD -->
 <section class="slide">
   <div class="kicker reveal"><span class="tag">Phase 1 · Apa itu PRD?</span><span>Product Requirement Document</span></div>
   <div class="grid g2" style="gap:72px;flex:1;align-items:center">
@@ -656,12 +735,117 @@ Gunakan bahasa yang percaya diri, ringkas, persuasif, dan cocok untuk audiens IT
 
 <nav id="hud" aria-label="Navigasi slide">
   <button id="prevBtn" aria-label="Slide sebelumnya">←</button>
-  <span id="count">1 / 21</span>
+  <span id="count">1 / 22</span>
   <button id="nextBtn" aria-label="Slide berikutnya">→</button>
   <button id="fsBtn" aria-label="Layar penuh">⛶</button>
 </nav>
 
+<dialog id="demo" aria-labelledby="demoTitle">
+  <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="demoTitle" class="url"></span><button class="x" aria-label="Tutup demo" autofocus>×</button></div>
+  <div id="demoBody" class="site"></div>
+</dialog>
+
+<template id="demo-team">
+  <nav aria-label="Demo TeamUp"><b>TeamUp</b><span>Cari tim</span><span>Tim saya</span><span class="av">DM</span></nav>
+  <div class="in">
+    <div><h4>Partner yang pas. Tugas beres.</h4><p class="sub">Temukan teman dengan skill pelengkap dan waktu yang cocok.</p></div>
+    <div class="row" style="grid-template-columns:2fr 1fr">
+      <div class="box"><div class="meta"><span>Rekayasa Perangkat Lunak</span><span>2 dari 4 anggota</span></div><h4>Bangun aplikasi perpustakaan kampus</h4><p class="sub">Kami butuh teman untuk frontend dan UI/UX. Presentasi dua minggu lagi.</p><div><span class="chip">React</span><span class="chip">UI/UX</span><span class="chip">Semester 4</span></div><button class="act" data-feedback="Permintaan bergabung terkirim (simulasi).">Gabung tim</button></div>
+      <div class="box"><b>Waktu kosong kamu</b><p class="sub">Sore setelah kelas, 16.00–18.00.</p><div class="days"><span>Sen</span><span class="on">Sel</span><span>Rab</span><span class="on">Kam</span><span>Jum</span></div><p class="sub">Tim di bawah cocok dengan jadwal ini.</p></div>
+    </div>
+    <div class="row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="box"><span class="score">Jadwal cocok · Selasa</span><b>Tim web beasiswa</b><p class="sub">Mencari frontend developer untuk katalog beasiswa.</p><div><span class="chip">HTML / CSS</span></div><button class="act" data-feedback="Permintaan bergabung terkirim (simulasi).">Gabung tim</button></div>
+      <div class="box"><span class="score">Jadwal cocok · Kamis</span><b>Tim riset sampah</b><p class="sub">Butuh desainer untuk aplikasi bank sampah kampus.</p><div><span class="chip">Figma</span></div><button class="act" data-feedback="Permintaan bergabung terkirim (simulasi).">Gabung tim</button></div>
+      <div class="box"><b>Punya ide sendiri?</b><p class="sub">Tulis tujuan proyek, skill yang dicari, dan jadwal diskusi.</p><button class="act" data-feedback="Tim baru disiapkan (simulasi).">Buat tim</button></div>
+    </div>
+  </div>
+</template>
+
+<template id="demo-kantin">
+  <nav aria-label="Demo SisaKantin"><b>SisaKantin</b><span>Kantin kampus</span><span>Pesanan saya</span><span class="av">DM</span></nav>
+  <div class="in">
+    <div><h4>Makan enak. Sisa tak terbuang.</h4><p class="sub">Selamatkan porsi terakhir dari kantin kampus. Ambil sendiri sebelum tutup.</p></div>
+    <div class="warn"><span>Waktu pengambilan hari ini</span><span>15.30–16.30</span></div>
+    <div class="row" style="grid-template-columns:2fr 1fr">
+      <div style="display:grid;gap:14px">
+        <div class="box item"><div class="ph" aria-hidden="true">🍱</div><div><b>Nasi ayam + sayur</b><p class="sub">Warung Bu Rasa · Tersisa 4 porsi</p><s>Rp18.000</s> <span class="price">Rp9.000</span></div><button class="act" data-order="Nasi ayam + sayur">Pesan</button></div>
+        <div class="box item"><div class="ph" aria-hidden="true">🥖</div><div><b>Paket roti sore</b><p class="sub">Pojok Roti · Tersisa 6 paket</p><s>Rp15.000</s> <span class="price">Rp7.500</span></div><button class="act" data-order="Paket roti sore">Pesan</button></div>
+        <div class="box item"><div class="ph" aria-hidden="true">🥗</div><div><b>Gado-gado</b><p class="sub">Dapur Hijau · Tersisa 3 porsi</p><s>Rp16.000</s> <span class="price">Rp8.000</span></div><button class="act" data-order="Gado-gado">Pesan</button></div>
+      </div>
+      <div class="box"><b>Pesananmu</b><p class="sub" data-basket>Belum ada pesanan. Pilih menu di sebelah.</p><p class="sub">Bayar saat mengambil makanan. Bawa wadah sendiri bila memungkinkan.</p><p class="sub">Demo statis: tidak memesan atau membayar sungguhan.</p></div>
+    </div>
+  </div>
+</template>
+
+<template id="demo-jeda">
+  <nav aria-label="Demo Jeda"><b>jeda.</b><span>Ruang harian</span><span>Latihan napas</span><span class="av">DM</span></nav>
+  <div class="in">
+    <div><h4>Kamu boleh berhenti sebentar.</h4><p class="sub">Tidak semua hal harus selesai hari ini. Mulai dengan mengenali perasaanmu.</p></div>
+    <div class="row" style="grid-template-columns:2fr 1fr">
+      <div class="box"><b>Bagaimana perasaanmu sekarang?</b><div class="moods" role="group" aria-label="Pilih perasaan"><button class="mood" data-mood="Berat">Berat</button><button class="mood" data-mood="Lelah">Lelah</button><button class="mood" data-mood="Biasa">Biasa</button><button class="mood" data-mood="Baik">Baik</button></div><label for="demo-journal">Ceritakan sedikit, kalau mau.</label><textarea id="demo-journal" rows="3" placeholder="Hari ini aku merasa…"></textarea><button class="act" data-journal>Simpan catatan</button><p class="sub">Catatan hanya untuk simulasi. Tidak disimpan setelah demo ditutup.</p></div>
+      <div class="box"><b>Satu menit untuk dirimu</b><div class="breath" aria-hidden="true"></div><p class="sub">Tarik napas 4 detik, hembuskan 4 detik. Ikuti ritme lingkaran, tanpa memaksakan diri.</p></div>
+    </div>
+    <div class="box"><b>Tak perlu menghadapi semuanya sendirian.</b><p class="sub">Saat membutuhkan bantuan, hubungi layanan konseling resmi kampus. Demo ini bukan alat diagnosis atau pengganti tenaga profesional.</p><button class="act" data-feedback="Contoh alur: buka direktori resmi kampus untuk menemukan kontak konseling. Tidak ada layanan nyata terhubung di demo ini.">Info konseling kampus</button></div>
+  </div>
+</template>
+
+<template id="demo-dompet">
+  <nav aria-label="Demo DompetKos"><b>DompetKos</b><span>Ringkasan</span><span>Pengeluaran</span><span class="av">DM</span></nav>
+  <div class="in">
+    <div><h4>Akhir bulan, tetap aman.</h4><p class="sub">Atur uang saku sampai kiriman berikutnya. Semua angka di sini adalah data contoh.</p></div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="box"><span class="sub">Sisa uang saku</span><div class="big" data-balance>Rp420.000</div><p class="sub">14 hari sampai kiriman berikutnya.</p><b data-budget>Budget harian: Rp30.000</b></div>
+      <form class="box" id="expenseForm"><b>Catat pengeluaran</b><label for="expenseName">Keperluan</label><input id="expenseName" name="keperluan" placeholder="Contoh: makan siang" maxlength="60" required><label for="expenseAmount">Jumlah (Rp)</label><input id="expenseAmount" name="jumlah" type="number" min="1" max="420000" step="1" placeholder="15000" required><button class="act" type="submit">Tambah pengeluaran</button></form>
+    </div>
+    <div class="box"><b>Pengeluaran terbaru</b><div data-transactions><div class="line"><span>Makan siang</span><span>Rp15.000</span></div><div class="line"><span>Fotokopi materi</span><span>Rp8.000</span></div><div class="line"><span>Transportasi</span><span>Rp12.000</span></div></div><p class="sub">Simulasi saja. Data kembali ke awal saat demo dibuka ulang.</p></div>
+  </div>
+</template>
+
 <script>
+const demo=document.getElementById('demo');
+const demoBody=document.getElementById('demoBody');
+const demoNames={team:'TeamUp',kantin:'SisaKantin',jeda:'Jeda',dompet:'DompetKos'};
+let balance=420000;
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function demoMessage(text){demoBody.querySelector('[role="status"]').textContent=text}
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.demo;
+  document.getElementById('demoTitle').textContent=demoNames[id]+' · Demo statis · Data contoh';
+  demoBody.className='site s-'+id;
+  demoBody.replaceChildren(document.getElementById('demo-'+id).content.cloneNode(true));
+  const status=document.createElement('p');
+  status.className='demo-status';status.setAttribute('role','status');demoBody.append(status);
+  balance=420000;
+  demo.showModal();demoBody.scrollTop=0;
+});
+demo.querySelector('.x').onclick=()=>demo.close();
+demo.addEventListener('click',e=>{if(e.target===demo)demo.close()});
+demo.addEventListener('close',()=>demoBody.replaceChildren());
+demoBody.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  if(btn.dataset.feedback)demoMessage(btn.dataset.feedback);
+  if(btn.dataset.order){
+    demoBody.querySelector('[data-basket]').textContent=btn.dataset.order+' · 1 porsi. Pesanan contoh siap diambil. Tidak ada transaksi nyata.';
+    btn.disabled=true;btn.textContent='Dipesan';demoMessage('Pesanan simulasi ditambahkan.');
+  }
+  if(btn.dataset.mood){
+    demoBody.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    demoMessage('Perasaan dipilih: '+btn.dataset.mood+'.');
+  }
+  if(btn.hasAttribute('data-journal'))demoMessage('Catatan simulasi tersimpan selama modal terbuka.');
+});
+demoBody.addEventListener('submit',e=>{
+  if(e.target.id!=='expenseForm')return;e.preventDefault();
+  const form=e.target,name=form.elements.keperluan.value.trim(),amount=Number(form.elements.jumlah.value);
+  if(!name||!Number.isSafeInteger(amount)||amount<1||amount>balance){demoMessage('Isi keperluan dan jumlah valid, maksimal sisa uang saku.');return}
+  balance-=amount;
+  demoBody.querySelector('[data-balance]').textContent=rupiah(balance);
+  demoBody.querySelector('[data-budget]').textContent='Budget harian: '+rupiah(Math.floor(balance/14));
+  const row=document.createElement('div');row.className='line';
+  [name,rupiah(amount)].forEach(text=>{const span=document.createElement('span');span.textContent=text;row.append(span)});
+  demoBody.querySelector('[data-transactions]').prepend(row);form.reset();
+  demoMessage('Pengeluaran ditambahkan ke simulasi.');
+});
 const slides=[...document.querySelectorAll('.slide')];
 const stage=document.getElementById('stage');
 let cur=0;
@@ -680,6 +864,7 @@ function go(n){
 
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
+  if(demo.open)return; // modal owns the keyboard; Esc closes it natively
   if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
@@ -689,7 +874,7 @@ addEventListener('keydown',e=>{
 });
 let tx=null;
 addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+addEventListener('touchend',e=>{if(tx===null||demo.open)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
 
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 document.getElementById('prevBtn').onclick=()=>go(cur-1);

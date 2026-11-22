@@ -111,3 +111,20 @@ button.icon { width: 36px; height: 36px; padding: 0 }
 dialog { margin: auto; width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); border: 1px solid var(--line); border-radius: 20px; padding: 28px; background: #fff; color: var(--ink) }
 dialog::backdrop { background: rgba(15,15,14,.55); backdrop-filter: blur(3px) }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px }
+
+/* ---------- spin ---------- */
+.btn-spin { display: inline-block; margin-top: 32px; padding: 14px 28px; border-radius: 10px; background: var(--accent); color: var(--ink); font-weight: 500; text-decoration: none; transition: transform .15s, background .2s }
+.btn-spin:hover { background: var(--on-dark); transform: translateY(-1px) }
+@media (prefers-reduced-motion: reduce) { .btn-spin, .btn-spin:hover { transition: none; transform: none } }
+.btn-spin:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 3px }
+.spin { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 96px }
+@media (max-width: 900px) { .spin { grid-template-columns: 1fr } }
+.wheel-box { position: relative; width: 100%; aspect-ratio: 1 }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--ink); position: relative; overflow: hidden; background: var(--paper-2) }
+.wheel span { position: absolute; left: 50%; top: 50%; width: 50%; transform-origin: 0 50%; margin-top: -.7em; padding: 0 18px 0 48px; text-align: right; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.pointer { position: absolute; top: -10px; left: 50%; translate: -50% 0; z-index: 1; border: 16px solid transparent; border-top: 28px solid var(--accent); filter: drop-shadow(0 2px 0 var(--ink)) }
+.spin-side { display: flex; flex-direction: column; gap: 16px; align-items: flex-start }
+.spin-side button { padding: 16px 48px; font-size: 18px }
+.result { display: flex; flex-direction: column; gap: 8px; min-height: 120px }
+.result h2 { font-size: clamp(36px, 6vw, 56px); overflow-wrap: anywhere }
+.result .label { color: var(--muted) }

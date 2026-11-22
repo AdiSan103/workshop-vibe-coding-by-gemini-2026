@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin · Karya Peserta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="hero hero-sm">
+    <div class="wrap">
+      <div class="kicker"><span class="tag">Spin wheel</span><a href="/" class="back">← Ke halaman utama</a></div>
+      <h1>Putar <span class="serif hl">Roda</span></h1>
+      <p class="lead">Setiap karya yang terkirim otomatis masuk roda. Putar untuk memilih satu karya.</p>
+    </div>
+  </header>
+
+  <main class="wrap spin">
+    <div class="wheel-box">
+      <span class="pointer" aria-hidden="true"></span>
+      <div id="wheel" class="wheel" aria-hidden="true"></div>
+    </div>
+    <div class="spin-side">
+      <p class="muted mono" id="count">Memuat…</p>
+      <button id="spinBtn" disabled>Putar</button>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/spin.js"></script>
+</body>
+</html>

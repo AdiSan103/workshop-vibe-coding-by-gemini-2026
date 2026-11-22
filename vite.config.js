@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   build: {
     rollupOptions: {
-      input: { main: 'index.html', admin: 'admin/index.html', presentation: 'presentation/index.html' },
+      input: { main: 'index.html', admin: 'admin/index.html', presentation: 'presentation/index.html', spin: 'spin-wheels/index.html' },
     },
   },
   plugins: [{
@@ -13,7 +13,7 @@ export default defineConfig({
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url.split('?')[0]
-        if (path === '/admin' || path === '/presentation') {
+        if (['/admin', '/presentation', '/spin-wheels'].includes(path)) {
           res.writeHead(301, { Location: path + '/' + req.url.slice(path.length) })
           return res.end()
         }
