@@ -224,6 +224,25 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--paper-2);pa
 .pitch .q{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.3;color:var(--ink)}
 .pitch .q mark{background:var(--accent-soft);color:var(--ink);padding:0 4px;border-radius:4px;font-style:normal;font-family:var(--sans);font-size:21px}
 
+/* ---------- comparison tables (slide 2-3) ---------- */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;font-size:19px;line-height:1.35}
+.cmp th,.cmp td{text-align:left;padding:11px 24px;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:none;font-family:var(--mono);font-size:14px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:14px}
+.cmp thead th:first-child{padding-left:0}
+.cmp tbody th{width:210px;font-family:var(--mono);font-size:15px;font-weight:400;color:var(--muted);padding-left:0}
+.cmp td:nth-child(2){background:var(--paper-2);color:var(--muted)}
+.cmp td:nth-child(3){background:var(--ink);color:var(--paper);border-top-color:var(--dark-line)}
+.cmp thead th:nth-child(3){color:var(--accent)}
+.cmp tbody tr:first-child td:nth-child(2){border-top-left-radius:16px}.cmp tbody tr:first-child td:nth-child(3){border-top-right-radius:16px}
+.cmp tbody tr:last-child td:nth-child(2){border-bottom-left-radius:16px}.cmp tbody tr:last-child td:nth-child(3){border-bottom-right-radius:16px}
+.cmp b{font-weight:500}.cmp td:nth-child(3) b{color:#fff}
+.cmp td:nth-child(3) .hl{font-weight:500}
+.tech-logo{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:8px}
+.tech-tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tech-tools span{display:inline-flex;align-items:center;font-size:16px}
+.tech-tools .tech-logo{width:26px;height:26px}
+.cmp .tech-row td{padding-top:16px;padding-bottom:16px}
+
 /* ---------- chrome ---------- */
 #progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);transition:width .4s ease;z-index:10}
 #hud{position:fixed;right:20px;bottom:16px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:#8D8A82;z-index:10}
@@ -319,7 +338,83 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--paper-2);pa
   </dl>
 </section>
 
-<!-- 02 AGENDA -->
+<!-- 02 TRADITIONAL CODE VS VIBE CODING -->
+<section class="slide">
+  <div class="kicker reveal"><span class="tag">Intro · Coding di Era AI</span><span>Pergeseran cara kerja, bukan hilangnya skill</span></div>
+  <h2 class="reveal" style="--i:1;font-size:56px">Dari menulis kode<br>ke <span class="serif hl">mengarahkan AI.</span></h2>
+  <table class="cmp reveal" style="--i:2" aria-label="Perbandingan traditional coding dan vibe coding">
+    <thead><tr><th scope="col">Aspek</th><th scope="col">Traditional coding</th><th scope="col">Vibe coding · Era AI</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Titik mulai</th><td>Requirement, dokumentasi &amp; file kosong</td><td>Tujuan, konteks &amp; prompt bahasa alami</td></tr>
+      <tr><th scope="row">Menulis kode</th><td>Developer menyusun implementasi manual</td><td>AI membuat draft; manusia mengarahkan iterasi</td></tr>
+      <tr><th scope="row">Iterasi</th><td>Edit kode, jalankan, telusuri error</td><td>Prompt, generate, coba hasil, beri feedback</td></tr>
+      <tr><th scope="row">Keunggulan</th><td>Kontrol detail &amp; pemahaman implementasi</td><td>Mempercepat eksplorasi ide &amp; prototipe</td></tr>
+      <tr><th scope="row">Risiko</th><td>Boilerplate memakan waktu; human error</td><td>Kode tampak benar, tetapi logika bisa salah</td></tr>
+      <tr class="tech-row"><th scope="row">Contoh tools</th><td><div class="tech-tools"><span><img class="tech-logo" src="logos/git.svg" width="26" height="26" alt="">Git</span><span><img class="tech-logo" src="logos/github.svg" width="26" height="26" alt="">GitHub</span><span><img class="tech-logo" src="logos/stackoverflow.svg" width="26" height="26" alt="">Stack Overflow</span></div></td><td><div class="tech-tools"><span><img class="tech-logo" src="logos/googlegemini-w.svg" width="26" height="26" alt="">Gemini</span><span><img class="tech-logo" src="logos/githubcopilot-w.svg" width="26" height="26" alt="">GitHub Copilot</span><span><img class="tech-logo" src="logos/cursor-w.svg" width="26" height="26" alt="">Cursor</span></div></td></tr>
+    </tbody>
+  </table>
+  <p class="reveal" style="--i:3;margin-top:24px;font-size:20px"><b>Arah tren: AI-assisted development.</b> Vibe coding cocok untuk eksplorasi; produksi tetap perlu review, test &amp; keamanan. Fundamental tetap penting.</p>
+</section>
+
+<!-- 03 TOOLS SEBELUM VS SETELAH AI -->
+<section class="slide">
+  <div class="kicker reveal"><span class="tag">Intro · Evolusi Tools</span><span>AI menambah kemampuan, bukan menghapus toolbox</span></div>
+  <h2 class="reveal" style="--i:1;font-size:56px">Tools yang sama.<br><span class="serif">Partner kerja baru.</span></h2>
+  <table class="cmp reveal" style="--i:2" aria-label="Perbandingan tools sebelum dan setelah AI generatif populer">
+    <thead><tr><th scope="col">Aktivitas</th><th scope="col">Sebelum AI generatif populer</th><th scope="col">Era AI · Ditambah asisten</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ide &amp; spesifikasi</th><td><img class="tech-logo" src="logos/notion.svg" width="22" height="22" alt="">Docs / Notion; brainstorming manual</td><td><img class="tech-logo" src="logos/googlegemini-w.svg" width="22" height="22" alt=""><b>Gemini</b> untuk ide, user flow &amp; draft PRD</td></tr>
+      <tr><th scope="row">Cari jawaban</th><td><img class="tech-logo" src="logos/google.svg" width="22" height="22" alt="">Google, Stack Overflow &amp; dokumentasi</td><td><img class="tech-logo" src="logos/googlegemini-w.svg" width="22" height="22" alt=""><b>Gemini / AI Studio</b> untuk penjelasan kontekstual</td></tr>
+      <tr><th scope="row">Desain UI</th><td><img class="tech-logo" src="logos/figma.svg" width="22" height="22" alt="">Figma, Refero &amp; wireframe manual</td><td><img class="tech-logo" src="logos/figma-w.svg" width="22" height="22" alt="">Referensi tetap dipakai; AI bantu draft UI &amp; komponen</td></tr>
+      <tr><th scope="row">Implementasi</th><td>VS Code, snippet &amp; autocomplete dasar</td><td><img class="tech-logo" src="logos/githubcopilot-w.svg" width="22" height="22" alt=""><img class="tech-logo" src="logos/cursor-w.svg" width="22" height="22" alt=""><b>GitHub Copilot / Cursor</b> untuk saran &amp; edit kode</td></tr>
+      <tr><th scope="row">Debug &amp; test</th><td><img class="tech-logo" src="logos/googlechrome.svg" width="22" height="22" alt="">DevTools, log &amp; test runner</td><td><img class="tech-logo" src="logos/googlechrome-w.svg" width="22" height="22" alt="">Tools tetap dipakai; AI bantu analisis &amp; draft test</td></tr>
+      <tr><th scope="row">Versioning &amp; deploy</th><td><img class="tech-logo" src="logos/git.svg" width="22" height="22" alt=""><img class="tech-logo" src="logos/vercel.svg" width="22" height="22" alt=""><img class="tech-logo" src="logos/netlify.svg" width="22" height="22" alt="">Git, CI/CD, Vercel / Netlify</td><td><img class="tech-logo" src="logos/vercel-w.svg" width="22" height="22" alt=""><img class="tech-logo" src="logos/netlify-w.svg" width="22" height="22" alt="">Tools tetap dipakai; AI bantu konfigurasi &amp; baca log</td></tr>
+    </tbody>
+  </table>
+  <p class="reveal" style="--i:3;margin-top:24px;font-size:20px"><b>Yang berubah: cara berinteraksi.</b> Hasil AI tetap diverifikasi lewat dokumentasi, diff kode &amp; pengujian. Jangan kirim API key atau data pribadi ke prompt.</p>
+</section>
+
+<!-- 04 PERAN DEVELOPER -->
+<section class="slide">
+  <div class="kicker reveal"><span class="tag">Intro · Peran Kita</span><span>Calon software developer</span></div>
+  <h2 class="reveal" style="--i:1;font-size:60px">Peran kita bukan sekadar<br><span class="serif hl">menekan tombol generate.</span></h2>
+  <ol class="steps reveal" style="--i:2;margin-top:40px">
+    <li style="min-height:230px"><b>Problem solver</b><p>Memahami masalah &amp; user dulu. Kode hanyalah alat, bukan tujuan.</p></li>
+    <li style="min-height:230px"><b>Arsitek &amp; pengarah</b><p>Merancang PRD, struktur &amp; alur. AI mengeksekusi, kita yang memutuskan.</p></li>
+    <li style="min-height:230px"><b>Reviewer &amp; penjaga mutu</b><p>Membaca diff, menguji, menjaga keamanan. Kode AI tetap tanggung jawab kita.</p></li>
+    <li class="hot" style="min-height:230px"><b>Pembelajar seumur hidup</b><p>Paham fundamental agar bisa debug, menilai &amp; mengarahkan AI dengan tepat.</p></li>
+  </ol>
+  <p class="reveal" style="--i:3;margin-top:64px;font-size:44px;font-weight:600;letter-spacing:-.025em">Yuk belajar: <span class="serif hl" style="font-size:56px">not just a vibe coder!</span></p>
+</section>
+
+<!-- 05 YANG DIPELAJARI & HASIL -->
+<section class="slide">
+  <div class="kicker reveal"><span class="tag">Intro · Tujuan Workshop</span><span>90 menit</span></div>
+  <h2 class="reveal" style="--i:1;font-size:60px">Hari ini kita belajar,<br><span class="serif hl">lalu kita bawa pulang hasilnya.</span></h2>
+  <div class="grid reveal" style="--i:2;grid-template-columns:1fr 1fr;margin-top:40px">
+    <div class="card">
+      <span class="num">YANG KITA PELAJARI</span>
+      <ul>
+        <li>Mindset vibe coding profesional, bukan asal prompt</li>
+        <li>Brainstorming ide &amp; menyusun <code class="inline">PRD.md</code> dengan Gemini</li>
+        <li>Referensi desain Refero &amp; prompt anti "AI Slop"</li>
+        <li>Setup Next.js, live vibe coding, bug fixing &amp; refactor</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+      <span class="num" style="color:var(--accent)">HASIL HARI INI</span>
+      <ul>
+        <li>Satu ide aplikasi web yang terdefinisi jelas</li>
+        <li>Dokumen <code class="inline" style="background:#26251F">PRD.md</code> siap pakai</li>
+        <li>Website Next.js dengan tampilan yang rapi, bukan generik</li>
+        <li>Website live di Vercel + pitch 1 menit</li>
+      </ul>
+    </div>
+  </div>
+  <p class="reveal" style="--i:3;margin-top:44px;font-size:44px;font-weight:600;letter-spacing:-.025em">Sudah siap? <span class="serif hl" style="font-size:56px">Mari mulai!</span></p>
+</section>
+
+<!-- 06 AGENDA -->
 <section class="slide">
   <div class="kicker reveal"><span class="tag">Agenda</span><span>00:00 → 01:30</span></div>
   <h2 class="reveal" style="--i:1">Satu ide. Tujuh tahap.<br><span class="serif">Satu website live.</span></h2>
@@ -673,10 +768,27 @@ Aturan Desain (Anti-AI Slop):
     <div class="arrow">→</div>
     <div class="step hot"><span class="n">04</span><b>Live 🎉</b><span class="small">URL siap dibagikan</span></div>
   </div>
-  <div class="browser reveal" style="--i:3;margin-top:auto">
+  <div class="reveal" style="--i:3;margin-top:36px;display:flex;align-items:center;gap:20px;padding:22px 28px;border:1px dashed var(--accent);border-radius:18px">
+    <span class="pill" style="color:var(--accent);border-color:var(--accent);white-space:nowrap">Opsi cepat</span>
+    <p style="font-size:21px;line-height:1.4"><b style="font-weight:600">Google AI Studio (mode Build) bisa deploy langsung.</b> <span style="color:var(--on-dark-muted)">Tanpa GitHub &amp; tanpa setup: klik Deploy, app jalan di Cloud Run dengan URL publik. Cocok untuk prototipe cepat.</span></p>
+  </div>
+  <div class="browser reveal" style="--i:4;margin-top:auto">
     <div class="top"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span class="live"></span>https://<b style="font-weight:500;color:var(--accent)">your-app</b>.vercel.app</div><span class="mono small">200 OK</span></div>
     <div style="padding:28px 32px;display:flex;justify-content:space-between;align-items:center"><p style="color:var(--on-dark-muted)">Production · Deployed just now</p><span class="pill" style="color:#6FD39A;border-color:#2F5A3F">● Ready</span></div>
   </div>
+</section>
+
+<!-- GAME CHALLENGE -->
+<section class="slide accent">
+  <div class="kicker reveal"><span class="tag">Game Challenge</span><span>10 – 15 menit persiapan</span></div>
+  <h2 class="reveal" style="--i:1;font-size:64px">Presentasikan karya <span class="serif">temanmu.</span></h2>
+  <p class="reveal" style="--i:2;margin-top:20px;font-size:26px;max-width:1100px">Latihan menjelaskan hasil kerja orang lain: pahami dulu, baru ceritakan ulang. Siapa yang maju? <b>Nanti kita spin!</b></p>
+  <ol class="steps reveal" style="--i:3;margin-top:40px">
+    <li style="min-height:200px"><b>Imajinasi</b><p>Gali ide: fitur apa lagi yang bikin aplikasimu menarik?</p></li>
+    <li style="min-height:200px"><b>Revisi</b><p>Rapikan tampilan, perbaiki bug, lengkapi fitur utama.</p></li>
+    <li style="min-height:200px"><b>Persiapkan</b><p>Siapkan pitch 1 menit: What, Why, How. Waktu 10–15 menit.</p></li>
+    <li class="hot" style="min-height:200px"><b>Upload &amp; Spin</b><p>Upload karyamu di <code class="inline">/</code>, lalu roda diputar untuk pilih presenter.</p></li>
+  </ol>
 </section>
 
 <!-- 19 PITCH -->

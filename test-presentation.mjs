@@ -4,7 +4,7 @@ import config from './vite.config.js'
 
 const html = readFileSync(config.build.rollupOptions.input.presentation, 'utf8')
 assert.match(html, /<title>Vibe Coding Workshop<\/title>/)
-assert.equal((html.match(/<section class="slide\b/g) || []).length, 22)
+assert.equal((html.match(/<section class="slide\b/g) || []).length, 27)
 // every demo button on slide 6 has a matching static template
 for (const [, id] of html.matchAll(/data-demo="(\w+)"/g)) assert.match(html, new RegExp(`<template id="demo-${id}">`))
 let middleware
